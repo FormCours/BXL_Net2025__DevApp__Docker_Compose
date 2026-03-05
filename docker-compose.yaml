@@ -1,0 +1,37 @@
+name: example-docker-compose
+
+services:
+
+  db:
+    image: postgres:alpine
+    container_name: master-db
+    environment:
+      POSTGRES_PASSWORD: Test1234=
+    networks:
+      - default
+
+  backend:
+    build:
+      context: /backend-app
+      dockerfile: Dockerfile
+    container_name: super-backend
+    ports: 
+      - 9999:8080
+    networks:
+      - default
+    depends_on:
+      - db
+  
+  frontend:
+    build:
+      context: /frontend-app
+      dockerfile: Dockerfile
+    container_name: hyper-frontend
+    ports: 
+      - 7777:80
+  
+networks:
+  default:
+    driver: bridge
+
+    

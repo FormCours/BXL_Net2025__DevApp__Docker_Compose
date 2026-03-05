@@ -1,0 +1,17 @@
+{
+  "name": "backend-app",
+  "version": "1.0.0",
+  "description": "Exemple pour Docker Compose",
+  "license": "ISC",
+  "author": "Aurélien St",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node .",
+    "dev": "node --watch ."
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  }
+}
